@@ -1,7 +1,7 @@
 Summary: A library for parsing XML.
 Name: expat
 Version: 1.95.7
-Release: 2
+Release: 3
 Group: System Environment/Libraries
 Source: http://download.sourceforge.net/expat/expat-%{version}.tar.gz
 URL: http://sourceforge.net/projects/expat
@@ -64,6 +64,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_includedir}/*.h
 
 %changelog
+* Tue Jun 15 2004 Elliot Lee <sopwith@redhat.com>
+- rebuilt
+
 * Fri Jun 11 2004 Jeff Johnson <jbj@jbj.org> 1.95.7-2
 - fix: malloc failure from dbus test suite (#124747).
 
