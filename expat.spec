@@ -1,6 +1,6 @@
 Summary: A library for parsing XML.
 Name: expat
-Version: 1.95.2
+Version: 1.95.3
 Release: 2
 Group: System Environment/Libraries
 Source: http://download.sourceforge.net/expat/expat-%{version}.tar.gz
@@ -59,6 +59,15 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_includedir}/*.h
 
 %changelog
+* Fri Jun 21 2002 Tim Powers <timp@redhat.com>
+- automated rebuild
+
+* Thu Jun  6 2002 Trond Eivind Glomsrød <teg@redhat.com> 1,95.3-1
+- 1.95.3
+
+* Thu May 23 2002 Tim Powers <timp@redhat.com>
+- automated rebuild
+
 * Fri Mar 22 2002 Trond Eivind Glomsrød <teg@redhat.com>
 - Change a prereq in -devel on main package to a req
 - License from MIT/X11 to BSD
