@@ -1,14 +1,12 @@
-# [for (x)emacs] -*- coding: utf-8 -*-
-
 Summary: A library for parsing XML.
 Name: expat
-Version: 1.95.4
-Release: 1
+Version: 1.95.5
+Release: 2
 Group: System Environment/Libraries
 Source: http://download.sourceforge.net/expat/expat-%{version}.tar.gz
 URL: http://sourceforge.net/projects/expat
 License: BSD
-BuildRoot: %{_tmppath}/%{name}-%{version}-root
+BuildRoot: %{_tmppath}/%{name}-root
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -44,25 +42,30 @@ rm -rf ${RPM_BUILD_ROOT}
 rm -rf ${RPM_BUILD_ROOT}
 
 %post -p /sbin/ldconfig
-
 %postun -p /sbin/ldconfig
 
 %files
 %defattr(-,root,root)
 %doc README
-/usr/bin/*
+%{_bindir}/*
 %{_libdir}/lib*.so.*
 %{_mandir}/*/*
 
 %files devel
 %defattr(-,root,root)
-%doc doc examples
+%doc COPYING Changes doc examples
 %{_libdir}/lib*.a
 %{_libdir}/lib*.la
 %{_libdir}/lib*.so
 %{_includedir}/*.h
 
 %changelog
+* Wed Jan 22 2003 Tim Powers <timp@redhat.com>
+- rebuilt
+
+* Mon Nov 11 2002 Jeff Johnson <jbj@redhat.com> 1.95.5-1
+- update to 1.95.5.
+
 * Mon Aug 19 2002 Trond Eivind Glomsrød <teg@redhat.com> 1,95.4-1
 - 1.95.4. 1.95.3 was withdrawn by the expat developers.
 
