@@ -4,7 +4,7 @@ Version: 1.95.8
 Release: 4
 Group: System Environment/Libraries
 Source: http://download.sourceforge.net/expat/expat-%{version}.tar.gz
-URL: http://sourceforge.net/projects/expat
+URL: http://www.libexpat.org/
 License: BSD
 BuildRoot: %{_tmppath}/%{name}-root
 
