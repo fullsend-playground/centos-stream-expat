@@ -1,11 +1,12 @@
 Summary: A library for parsing XML.
 Name: expat
-Version: 1.95.5
-Release: 3
+Version: 1.95.7
+Release: 1.1
 Group: System Environment/Libraries
 Source: http://download.sourceforge.net/expat/expat-%{version}.tar.gz
 URL: http://sourceforge.net/projects/expat
 License: BSD
+Patch0: expat-1.95.7-xmlcall.patch
 BuildRoot: %{_tmppath}/%{name}-root
 
 %description
@@ -27,11 +28,12 @@ to develop XML applications with expat.
 
 %prep
 %setup -q
+%patch0 -p1 -b .xmlcall
 
 %build
 
 %configure
-make
+make %{?_smp_mflags}
 
 %install
 rm -rf ${RPM_BUILD_ROOT}
@@ -46,20 +48,38 @@ rm -rf ${RPM_BUILD_ROOT}
 
 %files
 %defattr(-,root,root)
-%doc README
+%doc README COPYING
 %{_bindir}/*
 %{_libdir}/lib*.so.*
 %{_mandir}/*/*
 
 %files devel
 %defattr(-,root,root)
-%doc COPYING Changes doc examples
+%doc Changes doc examples
 %{_libdir}/lib*.a
 %{_libdir}/lib*.la
 %{_libdir}/lib*.so
 %{_includedir}/*.h
 
 %changelog
+* Tue Mar 02 2004 Elliot Lee <sopwith@redhat.com>
+- rebuilt
+
+* Sun Feb 22 2004 Joe Orton <jorton@redhat.com> 1.95.7-1
+- update to 1.95.7, include COPYING file in main package
+
+* Fri Feb 13 2004 Elliot Lee <sopwith@redhat.com>
+- rebuilt
+
+* Wed Sep 17 2003 Matt Wilson <msw@redhat.com> 1.95.5-6
+- rebuild again for #91211
+
+* Tue Sep 16 2003 Matt Wilson <msw@redhat.com> 1.95.5-5
+- rebuild to fix gzip'ed file md5sums (#91211)
+
+* Tue Jun 17 2003 Jeff Johnson <jbj@redhat.com> 1.95.5-4
+- rebuilt because of crt breakage on ppc64.
+
 * Wed Jun 04 2003 Elliot Lee <sopwith@redhat.com>
 - rebuilt
 
