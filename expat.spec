@@ -1,7 +1,7 @@
 Summary: A library for parsing XML.
 Name: expat
 Version: 1.95.8
-Release: 3
+Release: 4
 Group: System Environment/Libraries
 Source: http://download.sourceforge.net/expat/expat-%{version}.tar.gz
 URL: http://sourceforge.net/projects/expat
@@ -36,7 +36,7 @@ make %{?_smp_mflags}
 %install
 rm -rf ${RPM_BUILD_ROOT}
 
-%makeinstall mandir=$RPM_BUILD_ROOT/%{_mandir}/man1
+%makeinstall man1dir=$RPM_BUILD_ROOT/%{_mandir}/man1
 
 %clean
 rm -rf ${RPM_BUILD_ROOT}
