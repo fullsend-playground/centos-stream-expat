@@ -1,13 +1,11 @@
 Summary: A library for parsing XML.
 Name: expat
-Version: 1.95.7
-Release: 4
+Version: 1.95.8
+Release: 1
 Group: System Environment/Libraries
 Source: http://download.sourceforge.net/expat/expat-%{version}.tar.gz
 URL: http://sourceforge.net/projects/expat
 License: BSD
-Patch0: expat-1.95.7-xmlcall.patch
-Patch1: http://ridley.csbnet.se/patches/expat-malloc-failure.diff
 BuildRoot: %{_tmppath}/%{name}-root
 
 %description
@@ -29,8 +27,6 @@ to develop XML applications with expat.
 
 %prep
 %setup -q
-%patch0 -p1 -b .xmlcall
-%patch1 -p0 -b .malloc
 
 %build
 export CFLAGS="%{optflags} -fPIC"
@@ -64,6 +60,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_includedir}/*.h
 
 %changelog
+* Thu Nov 25 2004 Ivana Varekova <varekova@redhat.com> 1.95.8
+- update to 1.95.8
+
 * Wed Jun 16 2004 Jeff Johnson <jbj@jbj.org> 1.95.7-4
 - add -fPIC (#125586).
 
