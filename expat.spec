@@ -1,13 +1,12 @@
 Summary: A library for parsing XML.
 Name: expat
-Version: 1.95.1
-Release: 7
+Version: 1.95.2
+Release: 2
 Group: System Environment/Libraries
 Source: http://download.sourceforge.net/expat/expat-%{version}.tar.gz
 URL: http://sourceforge.net/projects/expat
-License: MIT/X Consortium
-Prefix: %{_prefix}
-BuildRoot: %{_tmppath}/%{name}-root
+License: BSD
+BuildRoot: %{_tmppath}/%{name}-%{version}-root
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -20,7 +19,7 @@ register handlers.
 %package devel
 Summary: Libraries and include files to develop XML applications with expat.
 Group: Development/Libraries
-PreReq: expat = %{version}
+Requires: expat = %{version}
 
 %description devel
 The expat-devel package contains the libraries, include files and documentation
@@ -60,6 +59,13 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_includedir}/*.h
 
 %changelog
+* Fri Mar 22 2002 Trond Eivind Glomsrød <teg@redhat.com>
+- Change a prereq in -devel on main package to a req
+- License from MIT/X11 to BSD
+
+* Mon Mar 13 2002 Trond Eivind Glomsrød <teg@redhat.com>
+- 1.95.2
+
 * Sun Jun 24 2001 Elliot Lee <sopwith@redhat.com>
 - Bump release + rebuild.
 
