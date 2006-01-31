@@ -1,7 +1,7 @@
 Summary: A library for parsing XML.
 Name: expat
 Version: 1.95.8
-Release: 7
+Release: 8
 Group: System Environment/Libraries
 Source: http://download.sourceforge.net/expat/expat-%{version}.tar.gz
 URL: http://www.libexpat.org/
@@ -45,9 +45,9 @@ lib=`echo $RPM_BUILD_ROOT/%{_lib}/libexpat.so.*.*`
 
 ln -s ../../%{_lib}/`basename ${lib}` $RPM_BUILD_ROOT%{_libdir}/libexpat.so
 
-rm -f $RPM_BUILD_ROOT/%{_lib}/*.la $RPM_BUILD_ROOT/%{_lib}/*.so
+rm -f $RPM_BUILD_ROOT/%{_lib}/*.so
 
-mv $RPM_BUILD_ROOT/%{_lib}/*.a $RPM_BUILD_ROOT%{_libdir}/
+mv $RPM_BUILD_ROOT/%{_lib}/*.*a $RPM_BUILD_ROOT%{_libdir}/
 
 %clean
 rm -rf ${RPM_BUILD_ROOT}
@@ -66,10 +66,13 @@ rm -rf ${RPM_BUILD_ROOT}
 %defattr(-,root,root)
 %doc Changes doc examples
 %{_libdir}/lib*.so
-%{_libdir}/lib*.a
+%{_libdir}/lib*.*a
 %{_includedir}/*.h
 
 %changelog
+* Tue Jan 31 2006 Joe Orton <jorton@redhat.com> 1.95.8-8
+- restore .la file for apr-util
+
 * Mon Jan 30 2006 Joe Orton <jorton@redhat.com> 1.95.8-7
 - move library to /lib (#178743)
 - omit .la file (#170031)
