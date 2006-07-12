@@ -1,7 +1,7 @@
 Summary: A library for parsing XML.
 Name: expat
 Version: 1.95.8
-Release: 8.2
+Release: 8.2.1
 Group: System Environment/Libraries
 Source: http://download.sourceforge.net/expat/expat-%{version}.tar.gz
 URL: http://www.libexpat.org/
@@ -70,6 +70,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_includedir}/*.h
 
 %changelog
+* Wed Jul 12 2006 Jesse Keating <jkeating@redhat.com> - 1.95.8-8.2.1
+- rebuild
+
 * Fri Feb 10 2006 Jesse Keating <jkeating@redhat.com> - 1.95.8-8.2
 - bump again for double-long bug on ppc(64)
 
