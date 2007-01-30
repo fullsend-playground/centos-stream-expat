@@ -8,6 +8,7 @@ Patch0: expat-1.95.8-pedantic.patch
 URL: http://www.libexpat.org/
 License: BSD
 BuildRoot: %{_tmppath}/%{name}-root
+BuildRequires: autoconf, automake, libtool
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
