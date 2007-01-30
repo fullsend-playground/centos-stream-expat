@@ -1,0 +1,11 @@
+--- expat-1.95.8/lib/expat.h.pedantic
++++ expat-1.95.8/lib/expat.h
+@@ -43,7 +43,7 @@
+ #define XML_STATUS_ERROR XML_STATUS_ERROR
+   XML_STATUS_OK = 1,
+ #define XML_STATUS_OK XML_STATUS_OK
+-  XML_STATUS_SUSPENDED = 2,
++  XML_STATUS_SUSPENDED = 2
+ #define XML_STATUS_SUSPENDED XML_STATUS_SUSPENDED
+ };
+ 
