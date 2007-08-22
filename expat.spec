@@ -1,7 +1,7 @@
 Summary: An XML parser library
 Name: expat
 Version: 2.0.1
-Release: 1
+Release: 2
 Group: System Environment/Libraries
 Source: http://download.sourceforge.net/expat/expat-%{version}.tar.gz
 URL: http://www.libexpat.org/
@@ -73,6 +73,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_includedir}/*.h
 
 %changelog
+* Wed Aug 22 2007 Joe Orton <jorton@redhat.com> 2.0.1-2
+- rebuild
+
 * Wed Aug  8 2007 Joe Orton <jorton@redhat.com> 2.0.1-1
 - update to 2.0.1
 - fix the License tag
