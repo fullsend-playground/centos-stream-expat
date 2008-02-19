@@ -1,7 +1,7 @@
 Summary: An XML parser library
 Name: expat
 Version: 2.0.1
-Release: 4
+Release: 5
 Group: System Environment/Libraries
 Source: http://download.sourceforge.net/expat/expat-%{version}.tar.gz
 URL: http://www.libexpat.org/
@@ -74,6 +74,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_includedir}/*.h
 
 %changelog
+* Tue Feb 19 2008 Fedora Release Engineering <rel-eng@fedoraproject.org> - 2.0.1-5
+- Autorebuild for GCC 4.3
+
 * Wed Jan 23 2008 Joe Orton <jorton@redhat.com> 2.0.1-4
 - chmod 644 even more documentation (#429806)
 
