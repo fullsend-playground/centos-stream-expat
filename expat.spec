@@ -1,7 +1,7 @@
 Summary: An XML parser library
 Name: expat
 Version: 2.0.1
-Release: 10%{?dist}
+Release: 11%{?dist}
 Group: System Environment/Libraries
 Source: http://downloads.sourceforge.net/expat/expat-%{version}.tar.gz
 Patch1: expat-2.0.1-confcxx.patch
@@ -82,6 +82,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_includedir}/*.h
 
 %changelog
+* Tue Feb 08 2011 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.0.1-11
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_15_Mass_Rebuild
+
 * Mon Feb  8 2010 Joe Orton <jorton@redhat.com> - 2.0.1-10
 - revised fix for CVE-2009-3560 regression (#544996)
 
