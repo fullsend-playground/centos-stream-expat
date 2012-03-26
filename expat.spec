@@ -1,12 +1,9 @@
 Summary: An XML parser library
 Name: expat
-Version: 2.0.1
-Release: 12%{?dist}
+Version: 2.1.0
+Release: 1%{?dist}
 Group: System Environment/Libraries
 Source: http://downloads.sourceforge.net/expat/expat-%{version}.tar.gz
-Patch1: expat-2.0.1-confcxx.patch
-Patch2: expat-2.0.1-CVE-2009-3560-revised.patch
-Patch3: expat-1.95.8-CVE-2009-3720.patch
 URL: http://www.libexpat.org/
 License: MIT
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -31,13 +28,9 @@ to develop XML applications with expat.
 
 %prep
 %setup -q
-%patch1 -p1 -b .confcxx
-%patch2 -p1 -b .newcve3560
-%patch3 -p1 -b .cve3720
 
 %build
 rm -rf autom4te*.cache
-rm conftools/libtool.m4
 libtoolize --copy --force --automake && aclocal && autoheader && autoconf
 export CFLAGS="$RPM_OPT_FLAGS -fPIC"
 %configure --libdir=/%{_lib} --disable-static
@@ -54,7 +47,8 @@ make install DESTDIR=$RPM_BUILD_ROOT
 mkdir -p $RPM_BUILD_ROOT%{_libdir}
 mv $RPM_BUILD_ROOT/%{_lib}/libexpat.so $RPM_BUILD_ROOT%{_libdir}
 
-rm -f $RPM_BUILD_ROOT/%{_lib}/libexpat.la
+rm -f $RPM_BUILD_ROOT/%{_lib}/libexpat.la \
+   $RPM_BUILD_ROOT/%{_lib}/pkgconfig/*.pc
 
 lib=`echo $RPM_BUILD_ROOT/%{_lib}/libexpat.so.*.*`
 ln -sf ../../%{_lib}/`basename ${lib}` $RPM_BUILD_ROOT%{_libdir}/libexpat.so
@@ -82,6 +76,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_includedir}/*.h
 
 %changelog
+* Mon Mar 26 2012 Joe Orton <jorton@redhat.com> - 2.1.0-1
+- update to 2.1.0 (#806602)
+
 * Fri Jan 13 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.0.1-12
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_17_Mass_Rebuild
 
