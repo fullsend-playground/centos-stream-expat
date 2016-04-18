@@ -1,10 +1,9 @@
 Summary: An XML parser library
 Name: expat
-Version: 2.1.0
-Release: 13%{?dist}
+Version: 2.1.1
+Release: 1%{?dist}
 Group: System Environment/Libraries
-Source: http://downloads.sourceforge.net/expat/expat-%{version}.tar.gz
-Patch0: expat-2.1.0-xmlwfargs.patch
+Source: http://downloads.sourceforge.net/expat/expat-%{version}.tar.bz2
 URL: http://www.libexpat.org/
 License: MIT
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -38,7 +37,6 @@ Install it if you need to link statically with expat.
 
 %prep
 %setup -q
-%patch0 -p1 -b .xmlwfargs
 
 %build
 rm -rf autom4te*.cache
@@ -87,6 +85,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_libdir}/lib*.a
 
 %changelog
+* Mon Apr 18 2016 David Tardon <dtardon@redhat.com> - 2.1.1-1
+- new upstream release
+
 * Wed Feb 03 2016 Fedora Release Engineering <releng@fedoraproject.org> - 2.1.0-13
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
 
