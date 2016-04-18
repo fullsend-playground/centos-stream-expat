@@ -16,7 +16,7 @@ register handlers.
 
 %package devel
 Summary: Libraries and header files to develop applications using expat
-Requires: expat = %{version}-%{release}
+Requires: expat%{?_isa} = %{version}-%{release}
 
 %description devel
 The expat-devel package contains the libraries, include files and documentation
