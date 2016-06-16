@@ -1,10 +1,13 @@
 Summary: An XML parser library
 Name: expat
 Version: 2.1.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Source: http://downloads.sourceforge.net/expat/expat-%{version}.tar.bz2
 URL: http://www.libexpat.org/
 License: MIT
+Patch0: expat-2.1.1-CVE-2016-0718.patch
+Patch1: expat-2.1.1-CVE-2012-6702.patch
+Patch2: expat-2.1.1-CVE-2016-4472.patch
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -32,6 +35,9 @@ Install it if you need to link statically with expat.
 
 %prep
 %setup -q
+%patch0 -p2 -b .cve0718
+%patch1 -p2 -b .cve6702
+%patch2 -p1 -b .cve4472
 
 %build
 export CFLAGS="$RPM_OPT_FLAGS -fPIC"
@@ -70,6 +76,10 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Thu Jun 16 2016 Joe Orton <jorton@redhat.com> - 2.1.1-2
+- add security fixes for CVE-2016-0718, CVE-2012-6702, CVE-2016-5300,
+  CVE-2016-4472
+
 * Mon Apr 18 2016 David Tardon <dtardon@redhat.com> - 2.1.1-1
 - new upstream release
 
