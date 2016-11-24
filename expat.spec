@@ -247,7 +247,7 @@ make check
 - Change a prereq in -devel on main package to a req
 - License from MIT/X11 to BSD
 
-* Mon Mar 13 2002 Trond Eivind Glomsrød <teg@redhat.com>
+* Mon Mar 11 2002 Trond Eivind Glomsrød <teg@redhat.com>
 - 1.95.2
 
 * Sun Jun 24 2001 Elliot Lee <sopwith@redhat.com>
