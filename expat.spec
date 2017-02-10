@@ -1,7 +1,7 @@
 Summary: An XML parser library
 Name: expat
 Version: 2.2.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Source: http://downloads.sourceforge.net/expat/expat-%{version}.tar.bz2
 URL: http://www.libexpat.org/
 License: MIT
@@ -70,6 +70,9 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.0-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
+
 * Tue Jun 21 2016 Joe Orton <jorton@redhat.com> - 2.2.0-1
 - update to 2.2.0 (#1247348)
 
