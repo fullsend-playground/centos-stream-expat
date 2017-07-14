@@ -1,8 +1,10 @@
+%global unversion 2_2_2
+
 Summary: An XML parser library
 Name: expat
-Version: 2.2.1
-Release: 2%{?dist}
-Source: https://github.com/libexpat/libexpat/archive/R_2_2_1.tar.gz#/expat-2.2.1.tar.gz
+Version: %(echo %{unversion} | sed 's/_/./g')
+Release: 1%{?dist}
+Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
 BuildRequires: autoconf, libtool, xmlto
@@ -32,7 +34,7 @@ The expat-static package contains the static version of the expat library.
 Install it if you need to link statically with expat.
 
 %prep
-%setup -q -n libexpat-R_%(echo %{version} | sed 's/\./_/g')/expat
+%setup -q -n libexpat-R_%{unversion}/expat
 sed -i '
 s/docbook2x-man/xmlto man --skip-validation/
 /^xmlwf.1: XMLWF/d
@@ -79,7 +81,7 @@ make check
 
 %changelog
 * Fri Jul  7 2017 Joe Orton <jorton@redhat.com> - 2.2.1-2
-- trim unnecessary doc, examples content
+- trim unnecessary doc, examples content (#1470891)
 
 * Mon Jun 19 2017 Joe Orton <jorton@redhat.com> - 2.2.1-1
 - update to 2.2.1 (#1462474)
