@@ -3,7 +3,7 @@
 Summary: An XML parser library
 Name: expat
 Version: %(echo %{unversion} | sed 's/_/./g')
-Release: 1%{?dist}
+Release: 2%{?dist}
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
@@ -80,8 +80,11 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Fri Jul 14 2017 Joe Orton <jorton@redhat.com> - 2.2.2-2
+- update to 2.2.2 (#1470891)
+
 * Fri Jul  7 2017 Joe Orton <jorton@redhat.com> - 2.2.1-2
-- trim unnecessary doc, examples content (#1470891)
+- trim unnecessary doc, examples content
 
 * Mon Jun 19 2017 Joe Orton <jorton@redhat.com> - 2.2.1-1
 - update to 2.2.1 (#1462474)
