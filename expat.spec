@@ -1,9 +1,9 @@
-%global unversion 2_2_2
+%global unversion 2_2_3
 
 Summary: An XML parser library
 Name: expat
 Version: %(echo %{unversion} | sed 's/_/./g')
-Release: 4%{?dist}
+Release: 1%{?dist}
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
@@ -49,9 +49,6 @@ export CFLAGS="$RPM_OPT_FLAGS -fPIC"
 make %{?_smp_mflags}
 
 %install
-rm -vf examples/*.vcxproj* */.gitignore
-chmod 644 README COPYING Changes doc/* examples/*
-
 make install DESTDIR=$RPM_BUILD_ROOT
 
 rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
@@ -63,7 +60,6 @@ make check
 %postun -p /sbin/ldconfig
 
 %files
-%doc README
 %{!?_licensedir:%global license %%doc}
 %license COPYING
 %{_bindir}/*
@@ -71,7 +67,7 @@ make check
 %{_mandir}/*/*
 
 %files devel
-%doc Changes doc examples
+%doc Changes doc/reference.html doc/*.png doc/*.css examples/*.c
 %{_libdir}/lib*.so
 %{_libdir}/pkgconfig/*.pc
 %{_includedir}/*.h
@@ -80,6 +76,9 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Thu Aug  3 2017 Joe Orton <jorton@redhat.com> - 2.2.3-1
+- update to 2.2.3 (#1473266)
+
 * Wed Aug 02 2017 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.2-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Binutils_Mass_Rebuild
 
