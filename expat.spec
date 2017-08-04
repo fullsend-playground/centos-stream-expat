@@ -78,10 +78,8 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
-* Fri Aug  4 2017 Joe Orton <jorton@redhat.com> - 2.2.3-2
+* Fri Aug  4 2017 Joe Orton <jorton@redhat.com> - 2.2.3-1
 - fix tests with unsigned char (upstream PR 109)
-
-* Thu Aug  3 2017 Joe Orton <jorton@redhat.com> - 2.2.3-1
 - update to 2.2.3 (#1473266)
 
 * Wed Aug 02 2017 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.2-4
