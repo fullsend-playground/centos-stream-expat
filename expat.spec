@@ -1,4 +1,4 @@
-%global unversion 2_2_4
+%global unversion 2_2_5
 
 Summary: An XML parser library
 Name: expat
@@ -7,7 +7,8 @@ Release: 1%{?dist}
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
-BuildRequires: autoconf, libtool, xmlto
+BuildRequires: autoconf, libtool, xmlto, gcc-c++
+Patch0: expat-2.2.5-doc2man.patch
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -35,17 +36,13 @@ Install it if you need to link statically with expat.
 
 %prep
 %setup -q -n libexpat-R_%{unversion}/expat
-sed -i '
-s/docbook2x-man/xmlto man --skip-validation/
-/^xmlwf.1: XMLWF/d
-/cp \$</d
-s/^XMLWF.1/xmlwf.1/
-' doc/doc.mk
+%patch0 -p2 -b .doc2man
 sed -i 's/install-data-hook/do-nothing-please/' lib/Makefile.am
 ./buildconf.sh
 
 %build
 export CFLAGS="$RPM_OPT_FLAGS -fPIC"
+export DOCBOOK_TO_MAN="xmlto man --skip-validation"
 %configure
 make %{?_smp_mflags}
 
@@ -78,6 +75,9 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Thu Nov  2 2017 Joe Orton <jorton@redhat.com> - 2.2.5-1
+- update to 2.2.5 (#1508667)
+
 * Mon Aug 21 2017 Joe Orton <jorton@redhat.com> - 2.2.4-1
 - update to 2.2.4 (#1483359)
 
