@@ -1,0 +1,7 @@
+PURPOSE of /CoreOS/expat/Sanity/fuzz
+Description: Feed expat with various random input
+Author: Petr Splichal <psplicha@redhat.com>
+
+This is a simple fuzzer. Tries to feed the expat library with
+various random input. Makes sure it does not crash on it. Files
+triggering possible failures are submitted to the scheduler.
