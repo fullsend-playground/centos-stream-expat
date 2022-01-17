@@ -1,9 +1,9 @@
-%global unversion 2_4_1
+%global unversion 2_4_3
 
 Summary: An XML parser library
 Name: expat
 Version: %(echo %{unversion} | sed 's/_/./g')
-Release: 2%{?dist}
+Release: 1%{?dist}
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
@@ -73,6 +73,9 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Mon Jan 17 2022 Tomas Korbar <tkorbar@redhat.com> - 2.4.3-1
+- Rebase to version 2.4.3
+
 * Wed Jul 21 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2.4.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
 
