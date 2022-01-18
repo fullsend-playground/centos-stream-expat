@@ -3,7 +3,7 @@
 Summary: An XML parser library
 Name: expat
 Version: %(echo %{unversion} | sed 's/_/./g')
-Release: 1%{?dist}
+Release: 2%{?dist}
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
@@ -41,7 +41,7 @@ sed -i 's/install-data-hook/do-nothing-please/' lib/Makefile.am
 
 %build
 export CFLAGS="$RPM_OPT_FLAGS -fPIC"
-export DOCBOOK_TO_MAN="xmlto man --skip-validation"
+export DOCBOOK_TO_MAN="xmlto man"
 %configure
 %make_build
 
@@ -63,7 +63,7 @@ make check
 %{_mandir}/*/*
 
 %files devel
-%doc doc/reference.html doc/*.png doc/*.css examples/*.c
+%doc doc/reference.html doc/*.css examples/*.c
 %{_libdir}/lib*.so
 %{_libdir}/pkgconfig/*.pc
 %{_includedir}/*.h
@@ -73,6 +73,9 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Tue Jan 18 2022 Tomas Korbar <tkorbar@redhat.com> -  2.4.3-2
+- Change specfile according to Sebastian Pippings suggestions
+
 * Mon Jan 17 2022 Tomas Korbar <tkorbar@redhat.com> - 2.4.3-1
 - Rebase to version 2.4.3
 
