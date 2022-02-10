@@ -44,7 +44,7 @@ rlJournalStart
         for i in `seq -w $COUNT`; do
             rlRun "dd if=/dev/urandom of=file$i.xml bs=1024 count=100" \
                     0 "Creating file$i.xml with random content"
-            if ! rlRun "xmlwf file$i.xml"; then 
+            if ! rlRun "xmlwf file$i.xml" 0,2; then 
                 rlFileSubmit "file$i.xml"
             fi
         done
