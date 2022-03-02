@@ -3,7 +3,7 @@
 Summary: An XML parser library
 Name: expat
 Version: %(echo %{unversion} | sed 's/_/./g')
-Release: 9%{?dist}
+Release: 10%{?dist}
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
@@ -14,6 +14,9 @@ Patch1:	expat-2.2.10-Prevent-more-integer-overflows.patch
 Patch2:	expat-2.2.10-Prevent-integer-overflow-on-m_groupSize-in-function.patch
 Patch3:	expat-2.2.10-Detect-and-prevent-troublesome-left-shifts.patch
 Patch4:	expat-2.2.10-Detect-and-prevent-integer-overflow-in-XML_GetBuffer.patch
+Patch5: expat-2.2.10-Protect-against-malicious-namespace-declarations.patch
+Patch6: expat-2.2.10-Add-missing-validation-of-encoding.patch
+Patch7: expat-2.2.10-Prevent-integer-overflow-in-storeRawNames.patch
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -46,6 +49,9 @@ Install it if you need to link statically with expat.
 %patch2 -p1 -b .CVE-2021-46143
 %patch3 -p1 -b .CVE-2021-45960
 %patch4 -p1 -b .CVE-2022-23852
+%patch5 -p1 -b .CVE-2022-25236
+%patch6 -p1 -b .CVE-2022-25235
+%patch7 -p1 -b .CVE-2022-25315
 
 sed -i 's/install-data-hook/do-nothing-please/' lib/Makefile.am
 ./buildconf.sh
@@ -83,6 +89,15 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Mon Feb 28 2022 Tomas Korbar <tkorbar@redhat.com> -  2.2.10-10
+- Fix multiple CVEs
+- CVE-2022-25236 expat: namespace-separator characters in "xmlns[:prefix]" attribute values can lead to arbitrary code execution
+- CVE-2022-25235 expat: malformed 2- and 3-byte UTF-8 sequences can lead to arbitrary code execution
+- CVE-2022-25315 expat: integer overflow in storeRawNames()
+- Resolves: CVE-2022-25236
+- Resolves: CVE-2022-25235
+- Resolves: CVE-2022-25315
+
 * Thu Feb 10 2022 Tomas Korbar <tkorbar@redhat.com> -  2.2.10-9
 - CVE-2022-23852 expat: integer overflow in function XML_GetBuffer
 - Resolves: CVE-2022-23852
