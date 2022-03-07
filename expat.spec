@@ -1,4 +1,4 @@
-%global unversion 2_4_6
+%global unversion 2_4_7
 
 Summary: An XML parser library
 Name: expat
@@ -73,6 +73,10 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Mon Mar 07 2022 Tomas Korbar <tkorbar@redhat.com> -  2.4.7-1
+- Rebase to version 2.4.7
+- Resolves: rhbz#2061005
+
 * Mon Feb 21 2022 Tomas Korbar <tkorbar@redhat.com> -  2.4.6-1
 - Rebase to version 2.4.6
 - Resolves: rhbz#2056133
