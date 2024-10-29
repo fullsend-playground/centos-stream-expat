@@ -3,7 +3,7 @@
 Summary: An XML parser library
 Name: expat
 Version: %(echo %{unversion} | sed 's/_/./g')
-Release: 1%{?dist}
+Release: 2%{?dist}
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
@@ -74,6 +74,10 @@ make check
 %{_libdir}/libexpat.a
 
 %changelog
+* Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 2.6.2-2
+- Bump release for October 2024 mass rebuild:
+  Resolves: RHEL-64018
+
 * Wed Jul 03 2024 Tomas Korbar <tkorbar@redhat.com> - 2.6.2-1
 - Rebase to 2.6.2
 - Resolves: RHEL-45965
