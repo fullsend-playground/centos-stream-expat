@@ -3,7 +3,7 @@
 Summary: An XML parser library
 Name: expat
 Version: %(echo %{unversion} | sed 's/_/./g')
-Release: 3%{?dist}
+Release: 4%{?dist}
 Source: https://github.com/libexpat/libexpat/archive/R_%{unversion}.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 License: MIT
@@ -19,6 +19,8 @@ Patch2: expat-2.5.0-CVE-2024-45490.patch
 Patch3: expat-2.5.0-CVE-2024-45491.patch
 # https://issues.redhat.com/browse/RHEL-57511
 Patch4: expat-2.5.0-CVE-2024-45492.patch
+# https://issues.redhat.com/browse/RHEL-65066
+Patch5: expat-2.5.0-CVE-2024-50602.patch
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -52,6 +54,7 @@ pushd ..
 %patch2 -p1 -b .CVE-2024-45490
 %patch3 -p1 -b .CVE-2024-45491
 %patch4 -p1 -b .CVE-2024-45492
+%patch5 -p1 -b .CVE-2024-50602
 popd
 
 sed -i 's/install-data-hook/do-nothing-please/' lib/Makefile.am
@@ -100,6 +103,10 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Thu Nov 07 2024 Tomas Korbar <tkorbar@redhat.com> - 2.5.0-4
+- Fix CVE-2024-50602
+- Resolves: RHEL-65066
+
 * Wed Oct 09 2024 Tomas Korbar <tkorbar@redhat.com> - 2.5.0-3
 - Fix CVE-2024-45490, CVE-2024-45491, CVE-2024-45492
 - Resolves: RHEL-56761
