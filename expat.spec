@@ -10,6 +10,10 @@ Source2: https://keys.openpgp.org/vks/v1/by-fingerprint/3176EF7DB2367F1FCA4F306B
 URL: https://libexpat.github.io/
 VCS: git:https://github.com/libexpat/libexpat.git
 License: MIT
+
+# https://issues.redhat.com/browse/RHEL-177983
+# https://github.com/libexpat/libexpat/pull/1216
+Patch0: expat-2.7.3-CVE-2026-45186.patch
 BuildRequires: autoconf, libtool, xmlto, gcc-c++
 BuildRequires: make
 BuildRequires: gnupg2
@@ -40,7 +44,7 @@ Install it if you need to link statically with expat.
 
 %prep
 %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
-%autosetup
+%autosetup -p2
 sed -i 's/install-data-hook/do-nothing-please/' lib/Makefile.am
 ./buildconf.sh
 
