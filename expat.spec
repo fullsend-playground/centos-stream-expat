@@ -14,6 +14,9 @@ License: MIT
 # https://issues.redhat.com/browse/RHEL-177983
 # https://github.com/libexpat/libexpat/pull/1216
 Patch0: expat-2.7.3-CVE-2026-45186.patch
+# https://issues.redhat.com/browse/RHEL-220982
+# https://github.com/libexpat/libexpat/pull/1246
+Patch1: expat-2.7.3-CVE-2026-50219.patch
 BuildRequires: autoconf, libtool, xmlto, gcc-c++
 BuildRequires: make
 BuildRequires: gnupg2
