@@ -1,7 +1,7 @@
 Summary: An XML parser library
 Name: expat
 Version: 2.5.0
-Release: 9%{?dist}
+Release: 10%{?dist}
 Source: https://github.com/libexpat/libexpat/archive/R_2_5_0.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 VCS: git:https://github.com/libexpat/libexpat.git
@@ -33,6 +33,9 @@ Patch9: expat-2.5.0-CVE-2026-50219.patch
 # https://issues.redhat.com/browse/RHEL-221013
 # https://github.com/libexpat/libexpat/pull/1272
 Patch10: expat-2.5.0-CVE-2026-56132.patch
+# https://issues.redhat.com/browse/RHEL-269001
+# https://github.com/libexpat/libexpat/pull/1282
+Patch11: expat-2.5.0-CVE-2026-93990.patch
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -72,6 +75,7 @@ pushd ..
 %patch8 -p1 -b .CVE-2026-45186
 %patch9 -p1 -b .CVE-2026-50219
 %patch10 -p1 -b .CVE-2026-56132
+%patch11 -p1 -b .CVE-2026-93990
 popd
 
 sed -i 's/install-data-hook/do-nothing-please/' lib/Makefile.am
@@ -120,6 +124,10 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Tue Nov 03 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2.5.0-10
+- CVE-2026-93990 expat: Expat: XML Injection via Malformed UTF-16 Input
+- Resolves: RHEL-269001
+
 * Fri Sep 11 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2.5.0-9
 - Fix CVE-2026-56132: out-of-bound scaffolding index store in doProlog
 - Resolves: RHEL-221013
